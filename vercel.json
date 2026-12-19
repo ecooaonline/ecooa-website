@@ -4,17 +4,17 @@
     {
       "source": "/match",
       "destination": "/qual-profissional-procurar.html",
-      "permanente": false
+      "permanent": false
     },
     {
       "source": "/match/",
       "destination": "/qual-profissional-procurar.html",
-      "permanente": false
+      "permanent": false
     },
     {
       "source": "/match/index.html",
       "destination": "/qual-profissional-procurar.html",
-      "permanente": false
+      "permanent": false
     }
   ],
   "headers": [
