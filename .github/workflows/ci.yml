@@ -81,7 +81,7 @@ jobs:
       # Desktop é gate bloqueante (docs/PERFORMANCE_BUDGET.md): LCP e CLS em "error".
       # Mobile permanece não-bloqueante até endurecermos os thresholds.
       - name: Lighthouse CI (desktop)
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./lighthouserc.json
           uploadArtifacts: true
@@ -92,7 +92,7 @@ jobs:
       - name: Lighthouse CI (mobile)
         if: always()
         continue-on-error: true
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           configPath: ./lighthouserc.mobile.json
           uploadArtifacts: true
