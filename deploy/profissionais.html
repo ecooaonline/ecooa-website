@@ -1820,7 +1820,20 @@ class Component extends DCLogic {
     window.setTimeout(function () { ov.hidden = true; }, 300);
     if (origem) { origem.focus(); origem = null; }
   }
-
+  // Liga o botão textual ao perfil da respectiva foto.
+  document.querySelectorAll('[data-ordem-texto][data-item-par]').forEach(function (texto) {
+    var botao = texto.querySelector('button');
+    var par = texto.getAttribute('data-item-par');
+    var fotos = texto.parentElement.querySelectorAll('[data-ordem-foto][data-item-par]');
+    for (var i = 0; i < fotos.length; i++) {
+      if (!botao || botao.hasAttribute('data-perfil')) break;
+      if (fotos[i].getAttribute('data-item-par') !== par) continue;
+      var gatilho = fotos[i].querySelector('[data-perfil]');
+      if (gatilho) botao.setAttribute('data-perfil', gatilho.getAttribute('data-perfil'));
+      break;
+    }
+  });
+  
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('[data-perfil]');
     if (btn) { abrir(btn.getAttribute('data-perfil'), btn); return; }
