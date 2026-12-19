@@ -96,6 +96,7 @@ jobs:
         with:
           configPath: ./lighthouserc.mobile.json
           uploadArtifacts: true
+          artifactName: lighthouse-mobile
           temporaryPublicStorage: true
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
